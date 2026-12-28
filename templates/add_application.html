@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% set page_title = "Add Application" %}
+{% set page_subtitle = "Save a new job application to your tracker." %}
+{% block content %}
+<section class="content-card phase3-form-card">
+    <div class="section-heading"><div><h2>New Job Application</h2><p>Fields marked with * are required.</p></div></div>
+    <form action="{{ url_for('add_application') }}" method="POST" class="application-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="form-group"><label>Company Name *</label><input type="text" name="company" maxlength="100" placeholder="e.g. Google" required></div>
+        <div class="form-group"><label>Job Role *</label><input type="text" name="role" maxlength="100" placeholder="e.g. Python Developer" required></div>
+        <div class="form-group"><label>Location</label><input type="text" name="location" maxlength="100" placeholder="e.g. Bangalore"></div>
+        <div class="form-group"><label>Applied Date</label><input type="date" name="applied_date"></div>
+        <div class="form-group"><label>Application Status</label><select name="status"><option>Applied</option><option>Interview</option><option>Selected</option><option>Rejected</option></select></div>
+        <div class="form-group submit-group"><button type="submit" class="primary-button">Save Application</button><a class="clear-button" href="{{ url_for('applications_page') }}">Cancel</a></div>
+    </form>
+</section>
+{% endblock %}

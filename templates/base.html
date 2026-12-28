@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ page_title|default("CareerPilot") }} | CareerPilot</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+
+    <div style="display:flex; min-height:100vh;">
+
+        <aside style="width:240px; padding:25px; background:#f5f0ff; flex-shrink:0;">
+            <h2 style="color:#7c3aed;">CareerPilot</h2>
+
+            <p style="margin:25px 0 15px;">
+                Welcome, {{ current_user.name }}
+            </p>
+
+            <nav style="display:flex; flex-direction:column; gap:18px;">
+                <a href="{{ url_for('index') }}">Dashboard</a>
+
+                <a href="{{ url_for('applications_page') }}">
+                    Applications
+                </a>
+
+                <a href="{{ url_for('add_application_page') }}">
+                    Add Application
+                </a>
+
+                <a href="{{ url_for('search_page') }}">
+                    Search
+                </a>
+
+                <a href="{{ url_for('resumes_page') }}">
+                    My Resumes
+                </a>
+            </nav>
+
+            <form method="POST" action="{{ url_for('logout') }}"
+                  style="margin-top:30px;">
+                <input type="hidden" name="csrf_token"
+                       value="{{ csrf_token() }}">
+                <button type="submit">Logout</button>
+            </form>
+        </aside>
+
+        <main style="flex:1; padding:30px; min-width:0;">
+
+            <header style="margin-bottom:30px;">
+                <h1>{{ page_title|default("Dashboard") }}</h1>
+                <p>{{ page_subtitle|default("") }}</p>
+            </header>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}
+            {% endblock %}
+
+        </main>
+    </div>
+
+    {% block scripts %}
+    {% endblock %}
+
+</body>
+</html>

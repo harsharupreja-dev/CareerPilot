@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% set page_title = "Dashboard Overview" %}
+{% set page_subtitle = "Track your progress and understand your job search performance." %}
+{% block content %}
+<section class="stats">
+    <div class="stat-card"><div class="stat-top"><span>Total Applications</span><div class="stat-icon purple">▤</div></div><h2>{{ stats.total }}</h2><p class="stat-note">All your applications</p></div>
+    <div class="stat-card"><div class="stat-top"><span>Applied</span><div class="stat-icon blue">↗</div></div><h2>{{ stats.applied }}</h2><p class="stat-note">Waiting for a response</p></div>
+    <div class="stat-card"><div class="stat-top"><span>Interviews</span><div class="stat-icon orange">◷</div></div><h2>{{ stats.interview }}</h2><p class="stat-note">Interview opportunities</p></div>
+    <div class="stat-card"><div class="stat-top"><span>Selected</span><div class="stat-icon green">✓</div></div><h2>{{ stats.selected }}</h2><p class="stat-note">Successful applications</p></div>
+</section>
+
+<section class="phase3-metric-grid">
+    <article class="content-card metric-card"><p>Selection rate</p><h2>{{ stats.selection_rate }}%</h2><small>Selected ÷ total applications</small></article>
+    <article class="content-card metric-card"><p>Response rate</p><h2>{{ stats.response_rate }}%</h2><small>Interview + selected + rejected ÷ total</small></article>
+</section>
+
+<section class="phase3-chart-grid">
+    <article class="content-card">
+        <div class="section-heading"><div><h2>Application Status</h2><p>Distribution across your current statuses.</p></div></div>
+        <div class="phase3-chart-box"><canvas id="statusChart"></canvas></div>
+    </article>
+    <article class="content-card">
+        <div class="section-heading"><div><h2>Monthly Applications</h2><p>Applications grouped by the date you entered.</p></div></div>
+        <div class="phase3-chart-box"><canvas id="monthlyChart"></canvas></div>
+        {% if not monthly_labels %}<p class="empty-state">Add an applied date to an application to see the monthly trend.</p>{% endif %}
+    </article>
+</section>
+
+<section class="content-card phase3-quick-links">
+    <div class="section-heading"><div><h2>Quick actions</h2><p>Jump directly to the section you need.</p></div></div>
+    <div class="quick-link-grid">
+        <a class="primary-button" href="{{ url_for('add_application_page') }}">＋ Add Application</a>
+        <a class="secondary-button" href="{{ url_for('applications_page') }}">View Applications</a>
+        <a class="secondary-button" href="{{ url_for('search_page') }}">Search Applications</a>
+        <a class="secondary-button" href="{{ url_for('resumes_page') }}">Manage Resumes</a>
+    </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const statusCanvas = document.getElementById("statusChart");
+if (statusCanvas) {
+    new Chart(statusCanvas, {
+        type: "doughnut",
+        data: {
+            labels: ["Applied", "Interview", "Selected", "Rejected"],
+            datasets: [{
+                data: [{{ stats.applied }}, {{ stats.interview }}, {{ stats.selected }}, {{ stats.rejected }}],
+                backgroundColor: ["#8B5CF6", "#60A5FA", "#34D399", "#F87171"],
+                borderWidth:0
+            }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } }, cutout: "65%" }
+    });
+}
+const monthlyCanvas = document.getElementById("monthlyChart");
+if (monthlyCanvas) {
+    new Chart(monthlyCanvas, {
+        type: "line",
+        data: {
+            labels: {{ monthly_labels|tojson }},
+            datasets: [{
+                label: "Applications",
+                data: {{ monthly_counts|tojson }},
+                borderColor: "#8B5CF6",
+                backgroundColor: "rgba(139, 92, 246, 0.12)",
+                fill: true,
+                tension: 0.3
+            }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+    });
+}
+</script>
+{% endblock %}

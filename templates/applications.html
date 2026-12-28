@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% set page_title = "My Applications" %}
+{% set page_subtitle = "View and update the jobs you have applied for." %}
+{% block content %}
+<section class="content-card">
+    <div class="section-heading"><div><h2>All Applications</h2><p>{{ applications|length }} result(s) in your tracker.</p></div><a class="primary-button" href="{{ url_for('add_application_page') }}">＋ Add Application</a></div>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>COMPANY</th><th>JOB ROLE</th><th>LOCATION</th><th>APPLIED DATE</th><th>STATUS</th><th>ACTION</th></tr></thead>
+            <tbody>
+            {% for app in applications %}
+                <tr>
+                    <td class="company-name">{{ app.company }}</td><td>{{ app.role }}</td><td>{{ app.location or "-" }}</td><td>{{ app.applied_date or "-" }}</td>
+                    <td><form action="{{ url_for('update_application', id=app.id) }}" method="POST"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><select name="status" class="status-select" onchange="this.form.submit()">{% for status in ["Applied", "Interview", "Selected", "Rejected"] %}<option value="{{ status }}" {% if app.status == status %}selected{% endif %}>{{ status }}</option>{% endfor %}</select></form></td>
+                    <td><form action="{{ url_for('delete_application', id=app.id) }}" method="POST" onsubmit="return confirm('Delete this application?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="delete-btn" type="submit">Delete</button></form></td>
+                </tr>
+            {% else %}
+                <tr><td colspan="6" class="empty-state">No applications yet. Add your first application!</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

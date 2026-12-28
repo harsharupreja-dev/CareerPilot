@@ -1,0 +1,9 @@
+
+Flask
+Flask-Login
+Flask-WTF
+python-dotenv
+Werkzeug
+pypdf
+python-docx
+scikit-learn

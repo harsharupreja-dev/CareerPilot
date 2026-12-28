@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% set page_title = "Search Applications" %}
+{% set page_subtitle = "Find an application already saved in your CareerPilot tracker." %}
+{% block content %}
+<section class="content-card">
+    <div class="section-heading"><div><h2>Search your tracker</h2><p>This searches your saved applications, not live job listings.</p></div></div>
+    <form method="GET" action="{{ url_for('search_page') }}" class="search-form">
+        <input type="text" name="search" maxlength="100" placeholder="Company, role or location..." value="{{ search }}">
+        <select name="status"><option value="">All Status</option>{% for status in ["Applied", "Interview", "Selected", "Rejected"] %}<option value="{{ status }}" {% if status_filter == status %}selected{% endif %}>{{ status }}</option>{% endfor %}</select>
+        <button type="submit" class="primary-button">Search</button><a class="clear-button" href="{{ url_for('search_page') }}">Clear</a>
+    </form>
+    <p class="phase3-result-count">{{ applications|length }} matching application(s)</p>
+    <div class="table-wrapper">
+        <table><thead><tr><th>COMPANY</th><th>JOB ROLE</th><th>LOCATION</th><th>APPLIED DATE</th><th>STATUS</th></tr></thead>
+        <tbody>{% for app in applications %}<tr><td class="company-name">{{ app.company }}</td><td>{{ app.role }}</td><td>{{ app.location or "-" }}</td><td>{{ app.applied_date or "-" }}</td><td>{{ app.status }}</td></tr>{% else %}<tr><td colspan="5" class="empty-state">No matching applications found.</td></tr>{% endfor %}</tbody></table>
+    </div>
+</section>
+{% endblock %}

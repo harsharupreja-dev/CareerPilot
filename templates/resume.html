@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% set page_title = "My Resumes" %}
+{% set page_subtitle = "Upload, download and analyze your resume files." %}
+{% block content %}
+<section class="content-card">
+    <div class="section-heading"><div><h2>Upload a Resume</h2><p>Accepted formats: PDF and DOCX. Maximum size: 5 MB.</p></div></div>
+    <form action="{{ url_for('upload_resume') }}" method="POST" enctype="multipart/form-data" class="phase3-upload-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="form-group"><label>Select resume</label><input type="file" name="resume" accept=".pdf,.docx" required></div>
+        <button type="submit" class="primary-button">Upload Resume</button>
+    </form>
+</section>
+<section class="content-card">
+    <div class="section-heading"><div><h2>Uploaded Files</h2><p>Your uploaded resumes are private to your account.</p></div></div>
+    {% for resume in resumes %}
+    <div class="resume-item phase3-resume-item">
+        <div><strong>{{ resume.original_filename }}</strong><small>Uploaded: {{ resume.uploaded_at }}</small></div>
+        <div class="resume-actions">
+            <a class="resume-btn download-btn" href="{{ url_for('download_resume', resume_id=resume.id) }}">Download</a>
+            <a class="resume-btn analyze-btn" href="{{ url_for('analyze_resume', resume_id=resume.id) }}">Analyze Resume</a>
+            <form action="{{ url_for('delete_resume', resume_id=resume.id) }}" method="POST" onsubmit="return confirm('Delete this resume?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="delete-btn" type="submit">Delete</button></form>
+        </div>
+    </div>
+    {% else %}
+    <p class="empty-state">No resumes uploaded yet.</p>
+    {% endfor %}
+</section>
+{% endblock %}
