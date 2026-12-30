@@ -846,3 +846,349 @@ textarea:focus-visible {
         min-height: 180px;
     }
 }
+
+/* =================================
+   MODERN DASHBOARD IMPROVEMENTS
+================================= */
+
+/* Dashboard statistics */
+.stats {
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    padding: 25px;
+    border-radius: 17px;
+    transition: all 0.25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(91, 65, 150, 0.10);
+}
+
+.stat-card h2 {
+    font-size: 32px;
+    color: var(--text);
+}
+
+/* Selection and response metrics */
+.phase3-metric-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.metric-card {
+    margin-bottom: 0;
+    padding: 25px;
+    border-radius: 17px;
+    transition: 0.2s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-3px);
+}
+
+.metric-card p {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.metric-card h2 {
+    font-size: 32px;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.metric-card small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* Charts layout */
+.phase3-chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.phase3-chart-grid .content-card {
+    margin-bottom: 0;
+    min-width: 0;
+    padding: 25px;
+    border-radius: 17px;
+}
+
+.phase3-chart-box {
+    height: 270px;
+    width: 100%;
+    position: relative;
+}
+
+/* Quick actions */
+.phase3-quick-links {
+    padding: 25px;
+    border-radius: 17px;
+}
+
+.quick-link-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 18px;
+    border: 1px solid #E8E0F6;
+    border-radius: 9px;
+    background: #F8F5FF;
+    color: var(--primary-dark);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.secondary-button:hover {
+    background: #EEE7FF;
+    border-color: #D8C9F5;
+    transform: translateY(-2px);
+}
+
+/* Better card appearance */
+.content-card {
+    border-radius: 17px;
+}
+
+/* Tablet */
+@media (max-width: 1100px) {
+    .phase3-chart-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .phase3-metric-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .phase3-chart-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-link-grid {
+        flex-direction: column;
+    }
+
+    .quick-link-grid a {
+        width: 100%;
+    }
+}
+
+/* ===== Advanced ATS Resume Matcher ===== */
+
+.ats-skill-category {
+    margin: 16px 0;
+}
+
+.ats-skill-category h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #51446f;
+    margin-bottom: 10px;
+}
+
+.phase3-analyzer-form textarea {
+    width: 100%;
+    min-height: 180px;
+    padding: 14px;
+    border: 1px solid #ded8eb;
+    border-radius: 10px;
+    background: #fcfbff;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.phase3-analyzer-form textarea:focus {
+    border-color: #9275c7;
+    box-shadow: 0 0 0 3px rgba(146, 117, 199, 0.12);
+}
+
+.phase3-score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 24px auto;
+    padding: 28px;
+    max-width: 280px;
+    background: #f5f0ff;
+    border: 1px solid #e8defb;
+    border-radius: 16px;
+}
+
+.phase3-score strong {
+    font-size: 38px;
+    color: #7654b3;
+    font-weight: 700;
+}
+
+.phase3-score span {
+    font-size: 14px;
+    color: #716782;
+}
+
+.phase3-skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 25px 0;
+}
+
+.phase3-skills-grid > div {
+    padding: 20px;
+    background: #fcfbff;
+    border: 1px solid #eee9f5;
+    border-radius: 12px;
+}
+
+.phase3-skills-grid h3,
+.ats-resume-skills h3 {
+    font-size: 17px;
+    color: #342b45;
+    margin-bottom: 16px;
+}
+
+.skill-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill-chip {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #eee9f8;
+    color: #5b477e;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.skill-chip.matched {
+    background: #e5f6ec;
+    color: #247747;
+    border: 1px solid #c9ebd5;
+}
+
+.skill-chip.missing {
+    background: #fff0ef;
+    color: #b34b4b;
+    border: 1px solid #f5d6d3;
+}
+
+.ats-resume-skills {
+    margin-top: 28px;
+    padding: 20px;
+    background: #faf9fc;
+    border-radius: 12px;
+    border: 1px solid #eee9f5;
+}
+
+.phase3-disclaimer {
+    margin-top: 22px;
+    padding: 13px 16px;
+    background: #f5f2fa;
+    border-left: 3px solid #9275c7;
+    border-radius: 6px;
+    color: #716782;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .phase3-skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .phase3-score {
+        max-width: 100%;
+    }
+}
+
+/* ATS Score Cards */
+
+.phase3-score-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 620px;
+    margin: 24px auto;
+}
+
+.phase3-score-container .phase3-score {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+.phase3-score.skill-score {
+    background: #eef8f2;
+    border-color: #d5eddf;
+}
+
+.phase3-score.skill-score strong {
+    color: #32835a;
+}
+
+/* Improvement Suggestions */
+
+.ats-suggestions {
+    margin-top: 25px;
+    padding: 22px;
+    background: #f8f5ff;
+    border: 1px solid #e9e0f8;
+    border-radius: 12px;
+}
+
+.ats-suggestions h3 {
+    color: #514078;
+    margin-bottom: 10px;
+}
+
+.ats-suggestions p {
+    color: #766d83;
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+.ats-suggestions ul {
+    padding-left: 20px;
+}
+
+.ats-suggestions li {
+    color: #51485e;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 8px;
+}
+
+@media (max-width: 768px) {
+    .phase3-score-container {
+        grid-template-columns: 1fr;
+    }
+}

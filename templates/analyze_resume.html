@@ -1,25 +1,160 @@
+
 {% extends "base.html" %}
-{% set page_title = "Resume Analyzer" %}
-{% set page_subtitle = "Compare your resume with a job description." %}
+{% set page_title = "Advanced ATS Resume Matcher" %}
+{% set page_subtitle = "Evaluate your resume against a job description." %}
+
 {% block content %}
+
 <section class="content-card">
-    <div class="section-heading"><div><h2>{{ resume.original_filename }}</h2><p>Paste a job description to identify matching and missing skills.</p></div><a class="clear-button" href="{{ url_for('resumes_page') }}">Back to My Resumes</a></div>
+    <div class="section-heading">
+        <div>
+            <h2>{{ resume.original_filename }}</h2>
+            <p>Compare your resume with a target job description.</p>
+        </div>
+        <a class="clear-button" href="{{ url_for('resumes_page') }}">
+            Back to My Resumes
+        </a>
+    </div>
+
     <form method="POST" class="phase3-analyzer-form">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <div class="form-group"><label for="job_description">Job Description</label><textarea id="job_description" name="job_description" rows="9" maxlength="100000" required placeholder="Paste the job description here...">{{ job_description }}</textarea></div>
-        <button class="primary-button" type="submit">Analyze Resume</button>
+
+        <div class="form-group">
+            <label for="job_description">Job Description</label>
+            <textarea
+                id="job_description"
+                name="job_description"
+                rows="9"
+                maxlength="100000"
+                required
+                placeholder="Paste the complete job description here..."
+            >{{ job_description }}</textarea>
+        </div>
+
+        <button class="primary-button" type="submit">
+            Analyze Resume
+        </button>
     </form>
 </section>
+
 {% if result %}
+
 <section class="content-card">
-    <div class="section-heading"><div><h2>Analysis Results</h2><p>Text similarity is an estimate, not a hiring score.</p></div></div>
-    <div class="phase3-score"><strong>{{ result.match_percentage }}%</strong><span>Text similarity</span></div>
-    <div class="phase3-skills-grid">
-        <div><h3>Matched Skills ({{ result.matched_skills|length }})</h3><div class="skill-chip-list">{% for skill in result.matched_skills %}<span class="skill-chip matched">{{ skill }}</span>{% else %}<p>No matched skills detected.</p>{% endfor %}</div></div>
-        <div><h3>Skills to Consider ({{ result.missing_skills|length }})</h3><div class="skill-chip-list">{% for skill in result.missing_skills %}<span class="skill-chip missing">{{ skill }}</span>{% else %}<p>No missing skills detected from the current skill list.</p>{% endfor %}</div></div>
+
+    <div class="section-heading">
+        <div>
+            <h2>ATS Analysis Results</h2>
+            <p>Insights based on resume text and detected skills.</p>
+        </div>
     </div>
-    <h3>Skills found in your resume</h3><div class="skill-chip-list">{% for skill in result.resume_skills %}<span class="skill-chip">{{ skill }}</span>{% else %}<p>No skills from the built-in list were detected.</p>{% endfor %}</div>
-    <p class="phase3-disclaimer">This tool uses text similarity and a predefined skill list. It does not evaluate experience quality or guarantee ATS performance.</p>
+
+    
+<div class="phase3-score-container">
+
+    <div class="phase3-score">
+        <strong>{{ result.match_percentage }}%</strong>
+        <span>Text Similarity</span>
+    </div>
+
+    <div class="phase3-score skill-score">
+        <strong>{{ result.skill_match_percentage }}%</strong>
+        <span>Skill Match</span>
+    </div>
+
+</div>
+
+
+    <p class="phase3-disclaimer">
+        This percentage represents TF-IDF text similarity,
+        not an official ATS score or probability of selection.
+    </p>
+
+    <div class="phase3-skills-grid">
+
+        <div>
+            <h3>Matched Skills</h3>
+
+            {% for category, skills in result.matched_skills.items() %}
+                <div class="ats-skill-category">
+                    <h4>{{ category }}</h4>
+
+                    <div class="skill-chip-list">
+                        {% for skill in skills %}
+                            <span class="skill-chip matched">
+                                {{ skill }}
+                            </span>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% else %}
+                <p>No matching skills detected.</p>
+            {% endfor %}
+        </div>
+
+        <div>
+            <h3>Missing Skills</h3>
+
+            {% for category, skills in result.missing_skills.items() %}
+                <div class="ats-skill-category">
+                    <h4>{{ category }}</h4>
+
+                    <div class="skill-chip-list">
+                        {% for skill in skills %}
+                            <span class="skill-chip missing">
+                                {{ skill }}
+                            </span>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% else %}
+                <p>No missing skills detected from the built-in skill list.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+
+<div class="ats-suggestions">
+
+    <h3>Resume Improvement Suggestions</h3>
+
+    <p>Consider these suggestions to improve your resume:</p>
+
+    <ul>
+        {% for suggestion in result.improvement_suggestions %}
+            <li>{{ suggestion }}</li>
+        {% endfor %}
+    </ul>
+
+</div>
+
+    <div class="ats-resume-skills">
+        <h3>Skills Found in Your Resume</h3>
+
+        {% for category, skills in result.resume_skills.items() %}
+
+            <div class="ats-skill-category">
+                <h4>{{ category }}</h4>
+
+                <div class="skill-chip-list">
+                    {% for skill in skills %}
+                        <span class="skill-chip">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+        {% else %}
+            <p>No skills from the built-in list were detected.</p>
+        {% endfor %}
+    </div>
+
+    <p class="phase3-disclaimer">
+        This tool uses TF-IDF text similarity and a predefined
+        skill list. It does not evaluate experience quality,
+        verify skill proficiency, or guarantee ATS performance.
+    </p>
+
 </section>
+
 {% endif %}
+
 {% endblock %}

@@ -272,31 +272,72 @@ def extract_resume_text(file_path, filename):
 # SKILL EXTRACTION
 # --------------------------------------------------
 
+
 def extract_skills(text):
 
-    skills_list = [
-        "Python", "Java", "C++", "SQL",
-        "HTML", "CSS", "JavaScript",
-        "React", "Node.js", "Flask", "Django",
-        "Machine Learning", "Deep Learning",
-        "Data Science", "Data Structures",
-        "Problem Solving", "Communication",
-        "Git", "AWS", "Docker",
-        "Pandas", "NumPy", "Scikit-learn"
-    ]
+    skills_list = {
+        "Programming Languages": [
+            "Python", "Java", "C++", "C", "JavaScript",
+            "TypeScript", "PHP"
+        ],
 
-    found_skills = []
+        "Web Development": [
+            "HTML", "CSS", "React", "Node.js",
+            "Flask", "Django", "Bootstrap", "REST API"
+        ],
 
-    for skill in skills_list:
+        "Database": [
+            "SQL", "MySQL", "PostgreSQL", "SQLite",
+            "MongoDB"
+        ],
 
-        pattern = (
-            r"(?<![a-z0-9])"
-            + re.escape(skill)
-            + r"(?![a-z0-9])"
-        )
+        "Data Science & AI": [
+            "Machine Learning", "Deep Learning",
+            "Data Science", "Pandas", "NumPy",
+            "Scikit-learn", "TensorFlow", "PyTorch",
+            "Natural Language Processing"
+        ],
 
-        if re.search(pattern, text, re.IGNORECASE):
-            found_skills.append(skill)
+        "Computer Science Fundamentals": [
+            "Data Structures", "Algorithms",
+            "Object Oriented Programming",
+            "Operating Systems", "Computer Networks",
+            "Problem Solving"
+        ],
+
+        "Tools & Cloud": [
+            "Git", "GitHub", "AWS", "Docker",
+            "Linux", "VS Code"
+        ],
+
+        "Soft Skills": [
+            "Communication", "Teamwork",
+            "Leadership", "Time Management"
+        ]
+    }
+
+    found_skills = {}
+
+    for category, skills in skills_list.items():
+
+        found = []
+
+        for skill in skills:
+
+            if skill == "C":
+                pattern = r"(?<![a-z0-9])C(?![a-z0-9+])"
+            else:
+                pattern = (
+                    r"(?<![a-z0-9])"
+                    + re.escape(skill)
+                    + r"(?![a-z0-9])"
+                )
+
+            if re.search(pattern, text, re.IGNORECASE):
+                found.append(skill)
+
+        if found:
+            found_skills[category] = found
 
     return found_skills
 
@@ -884,15 +925,72 @@ def analyze_resume(resume_id):
                         resume_skills = extract_skills(resume_text)
                         job_skills = extract_skills(job_description)
 
-                        matched_skills = [
-                            skill for skill in job_skills
-                            if skill in resume_skills
-                        ]
+                        matched_skills = {}
+                        missing_skills = {}
 
-                        missing_skills = [
-                            skill for skill in job_skills
-                            if skill not in resume_skills
-                        ]
+                        for category, skills in job_skills.items():
+
+                            resume_category_skills = resume_skills.get(
+                                category, []
+                            )
+
+                            matched = [
+                                skill for skill in skills
+                                if skill in resume_category_skills
+                            ]
+
+                            missing = [
+                                skill for skill in skills
+                                if skill not in resume_category_skills
+                            ]
+
+                            if matched:
+                                matched_skills[category] = matched
+
+                            if missing:
+                                missing_skills[category] = missing
+                            
+# Calculate skill matching percentage
+
+                            total_job_skills = sum(
+                                len(skills) for skills in job_skills.values()
+                            )
+
+                            total_matched_skills = sum(
+                                len(skills) for skills in matched_skills.values()
+                            )
+
+                            skill_match_percentage = (
+                                round(
+                                    (total_matched_skills / total_job_skills) * 100,
+                                    2
+                                )
+                                if total_job_skills > 0 else 0
+                            )
+
+                            # Generate improvement suggestions
+
+                            improvement_suggestions = []
+
+                            for category, skills in missing_skills.items():
+
+                                for skill in skills:
+                                    improvement_suggestions.append(
+                                        f"Consider learning or highlighting {skill} "
+                                        f"under {category}, if relevant to your experience."
+                                    )
+
+                            if total_job_skills == 0:
+                                improvement_suggestions.append(
+                                    "No recognized skills were detected in the job description. "
+                                    "Try providing a more detailed job description."
+                                )
+
+                            elif not improvement_suggestions:
+                                improvement_suggestions.append(
+                                    "All recognized job skills are present in your resume. "
+                                    "Make sure your experience and projects clearly demonstrate them."
+                                )
 
                         vectorizer = TfidfVectorizer(
                             stop_words="english",
@@ -918,7 +1016,9 @@ def analyze_resume(resume_id):
                             "resume_skills": resume_skills,
                             "job_skills": job_skills,
                             "matched_skills": matched_skills,
-                            "missing_skills": missing_skills
+                            "missing_skills": missing_skills,
+                            "skill_match_percentage": skill_match_percentage,
+                            "improvement_suggestions": improvement_suggestions
                         }
 
             except Exception:

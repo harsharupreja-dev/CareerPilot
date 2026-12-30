@@ -7,6 +7,10 @@
 
     <title>{{ page_title|default("CareerPilot") }} | CareerPilot</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
 
@@ -15,66 +19,128 @@
 
 <body>
 
-    <div style="display:flex; min-height:100vh;">
+<div class="app-layout">
 
-        <aside style="width:240px; padding:25px; background:#f5f0ff; flex-shrink:0;">
-            <h2 style="color:#7c3aed;">CareerPilot</h2>
+    <!-- Sidebar -->
+    <aside class="sidebar">
 
-            <p style="margin:25px 0 15px;">
-                Welcome, {{ current_user.name }}
-            </p>
+        <div class="brand">
+            <div class="brand-icon">✦</div>
+            <span>Career<span class="brand-purple">Pilot</span></span>
+        </div>
 
-            <nav style="display:flex; flex-direction:column; gap:18px;">
-                <a href="{{ url_for('index') }}">Dashboard</a>
+        <div class="menu-label">MAIN MENU</div>
 
-                <a href="{{ url_for('applications_page') }}">
-                    Applications
-                </a>
+        <nav class="navigation">
 
-                <a href="{{ url_for('add_application_page') }}">
-                    Add Application
-                </a>
+            <a href="{{ url_for('index') }}"
+               class="nav-link {% if request.endpoint == 'index' %}active{% endif %}">
+                <span>⌂</span> Dashboard
+            </a>
 
-                <a href="{{ url_for('search_page') }}">
-                    Search
-                </a>
+            <a href="{{ url_for('applications_page') }}"
+               class="nav-link {% if request.endpoint == 'applications_page' %}active{% endif %}">
+                <span>▤</span> Applications
+            </a>
 
-                <a href="{{ url_for('resumes_page') }}">
-                    My Resumes
-                </a>
-            </nav>
+            <a href="{{ url_for('add_application_page') }}"
+               class="nav-link {% if request.endpoint == 'add_application_page' %}active{% endif %}">
+                <span>＋</span> Add Application
+            </a>
 
-            <form method="POST" action="{{ url_for('logout') }}"
-                  style="margin-top:30px;">
+            <a href="{{ url_for('search_page') }}"
+               class="nav-link {% if request.endpoint == 'search_page' %}active{% endif %}">
+                <span>⌕</span> Search
+            </a>
+
+            <a href="{{ url_for('resumes_page') }}"
+               class="nav-link {% if request.endpoint == 'resumes_page' %}active{% endif %}">
+                <span>▧</span> My Resumes
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-tip">
+                <div class="tip-icon">✧</div>
+                <h4>Keep Moving Forward!</h4>
+                <p>Every application is one step closer to your career goals.</p>
+            </div>
+
+            <div class="sidebar-footer">
+                © 2026 CareerPilot
+            </div>
+
+            <form method="POST" action="{{ url_for('logout') }}">
                 <input type="hidden" name="csrf_token"
                        value="{{ csrf_token() }}">
-                <button type="submit">Logout</button>
+
+                <button type="submit" class="nav-link">
+                    <span>↪</span> Logout
+                </button>
             </form>
-        </aside>
 
-        <main style="flex:1; padding:30px; min-width:0;">
+        </div>
 
-            <header style="margin-bottom:30px;">
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <p class="eyebrow">CAREERPILOT / OVERVIEW</p>
+
                 <h1>{{ page_title|default("Dashboard") }}</h1>
-                <p>{{ page_subtitle|default("") }}</p>
-            </header>
 
-            {% with messages = get_flashed_messages() %}
-                {% if messages %}
-                    {% for message in messages %}
-                        <p>{{ message }}</p>
-                    {% endfor %}
-                {% endif %}
-            {% endwith %}
+                <p class="subtitle">
+                    {{ page_subtitle|default("") }}
+                </p>
+            </div>
 
-            {% block content %}
-            {% endblock %}
+            <div class="topbar-actions">
+                <div class="profile-info">
 
-        </main>
-    </div>
+                    <div class="profile-avatar">
+                        {{ current_user.name[0]|upper }}
+                    </div>
 
-    {% block scripts %}
-    {% endblock %}
+                    <div class="profile-details">
+                        <span class="profile-name">
+                            {{ current_user.name }}
+                        </span>
+                        <small>CareerPilot User</small>
+                    </div>
+
+                </div>
+            </div>
+
+        </header>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}
+        {% endblock %}
+
+        <footer class="main-footer">
+            Made with <span>♥</span> for your career journey.
+        </footer>
+
+    </main>
+
+</div>
+
+{% block scripts %}
+{% endblock %}
 
 </body>
 </html>
